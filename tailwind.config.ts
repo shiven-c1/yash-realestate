@@ -18,6 +18,10 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				'playfair': ['Playfair Display', 'serif'],
+				'inter': ['Inter', 'sans-serif'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -68,6 +72,10 @@ export default {
 				gold: {
 					DEFAULT: 'hsl(var(--gold))',
 					foreground: 'hsl(var(--gold-foreground))'
+				},
+				professional: {
+					DEFAULT: 'hsl(var(--professional))',
+					foreground: 'hsl(var(--professional-foreground))'
 				},
 				success: {
 					DEFAULT: 'hsl(var(--success))',

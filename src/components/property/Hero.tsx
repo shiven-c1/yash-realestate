@@ -21,45 +21,44 @@ const Hero = () => {
       <div className="relative z-10 container mx-auto px-4 text-center animate-fadeIn">
         <div className="max-w-4xl mx-auto">
           {/* Logo/Brand */}
-          <div className="flex flex-col items-center justify-center mb-8 animate-bounce-in">
-            <div className="flex items-center mb-2">
-              <Home className="w-16 h-16 text-gold mr-4 animate-pulse-glow" />
-              <Building className="w-12 h-12 text-luxury ml-2 animate-float" />
+          <div className="flex flex-col items-center justify-center mb-12 animate-slide-up-fade">
+            <div className="flex items-center mb-4">
+              <Building className="w-14 h-14 text-gold mr-4" />
+              <div className="w-px h-16 bg-gold/30 mx-4"></div>
+              <Home className="w-12 h-12 text-platinum ml-4" />
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold text-white text-center leading-tight">
-              PADAM <span className="bg-gradient-premium bg-clip-text text-transparent">PROPERTY</span>
+            <h1 className="font-playfair text-4xl md:text-6xl font-semibold text-white text-center leading-tight mb-2">
+              PADAM <span className="text-gold">PROPERTY</span>
             </h1>
-            <div className="text-2xl md:text-3xl font-light text-platinum mt-2 tracking-widest">
+            <div className="font-inter text-xl md:text-2xl font-light text-platinum/80 tracking-[0.2em] mb-4">
               PLANNER
             </div>
+            <div className="w-24 h-px bg-gold/50"></div>
           </div>
 
           {/* Tagline */}
-          <div className="text-center mb-12 animate-slide-up-fade" style={{animationDelay: '0.3s'}}>
-            <p className="text-2xl md:text-3xl text-gold font-light mb-2 tracking-wide">
-              LUXURY • PRESTIGE • EXCELLENCE
+          <div className="text-center mb-16 animate-slide-up-fade" style={{animationDelay: '0.2s'}}>
+            <p className="font-inter text-lg md:text-xl text-gold/90 font-medium mb-3 tracking-[0.1em]">
+              LUXURY • PRECISION • EXCELLENCE
             </p>
-            <p className="text-lg md:text-xl text-white/80 font-light">
-              Your Gateway to the World's Most Exclusive Properties
+            <p className="font-inter text-base md:text-lg text-white/70 font-light max-w-2xl mx-auto leading-relaxed">
+              Elite real estate solutions for discerning clients seeking exceptional properties and unparalleled service
             </p>
           </div>
 
           {/* Search Bar */}
-          <div className="relative bg-gradient-card backdrop-blur-lg rounded-3xl p-8 shadow-premium animate-slide-up-fade border border-white/10" style={{animationDelay: '0.5s'}}>
-            <div className="absolute inset-0 bg-gradient-shine opacity-20 rounded-3xl overflow-hidden">
-              <div className="w-full h-full animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
-            </div>
-            <div className="relative grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+          <div className="relative bg-white/95 backdrop-blur-md rounded-2xl p-8 shadow-card animate-slide-up-fade border border-white/20" style={{animationDelay: '0.4s'}}>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
               <div className="relative">
-                <MapPin className="absolute left-3 top-3 w-5 h-5 text-muted-foreground" />
+                <MapPin className="absolute left-4 top-4 w-5 h-5 text-muted-foreground" />
                 <Input 
-                  placeholder="Location" 
-                  className="pl-10 bg-background/50 border-0 focus:bg-background transition-all duration-300"
+                  placeholder="Enter Location" 
+                  className="font-inter pl-12 h-14 bg-white/80 border border-border/20 focus:border-gold/30 focus:bg-white transition-all duration-300 rounded-xl"
                 />
               </div>
               
               <Select>
-                <SelectTrigger className="bg-background/50 border-0 focus:bg-background transition-all duration-300">
+                <SelectTrigger className="font-inter h-14 bg-white/80 border border-border/20 focus:border-gold/30 transition-all duration-300 rounded-xl">
                   <SelectValue placeholder="Property Type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -71,7 +70,7 @@ const Hero = () => {
               </Select>
 
               <Select>
-                <SelectTrigger className="bg-background/50 border-0 focus:bg-background transition-all duration-300">
+                <SelectTrigger className="font-inter h-14 bg-white/80 border border-border/20 focus:border-gold/30 transition-all duration-300 rounded-xl">
                   <SelectValue placeholder="Price Range" />
                 </SelectTrigger>
                 <SelectContent>
@@ -82,26 +81,26 @@ const Hero = () => {
                 </SelectContent>
               </Select>
 
-              <Button variant="hero" size="lg" className="w-full bg-gradient-premium hover:shadow-glow transform hover:scale-105 transition-all duration-300 animate-pulse-glow">
+              <Button variant="default" size="lg" className="font-inter w-full h-14 bg-professional hover:bg-professional/90 text-white font-medium rounded-xl transition-all duration-300 hover:shadow-hover">
                 <Search className="w-5 h-5 mr-2" />
-                DISCOVER LUXURY
+                SEARCH PROPERTIES
               </Button>
             </div>
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-8 mt-16 animate-slideInUp" style={{animationDelay: '0.6s'}}>
+          <div className="grid grid-cols-3 gap-12 mt-20 animate-slide-up-fade" style={{animationDelay: '0.6s'}}>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-2">500+</div>
-              <div className="text-white/80">Properties Sold</div>
+              <div className="font-playfair text-4xl md:text-5xl font-semibold text-gold mb-3">1,200+</div>
+              <div className="font-inter text-sm md:text-base text-white/70 font-light uppercase tracking-wide">Properties Sold</div>
+            </div>
+            <div className="text-center border-x border-white/20 px-4">
+              <div className="font-playfair text-4xl md:text-5xl font-semibold text-gold mb-3">25+</div>
+              <div className="font-inter text-sm md:text-base text-white/70 font-light uppercase tracking-wide">Years Experience</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-2">15+</div>
-              <div className="text-white/80">Years Experience</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-2">98%</div>
-              <div className="text-white/80">Client Satisfaction</div>
+              <div className="font-playfair text-4xl md:text-5xl font-semibold text-gold mb-3">99%</div>
+              <div className="font-inter text-sm md:text-base text-white/70 font-light uppercase tracking-wide">Client Satisfaction</div>
             </div>
           </div>
         </div>
