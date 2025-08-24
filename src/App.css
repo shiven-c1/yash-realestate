@@ -37,6 +37,32 @@
   padding: 2em;
 }
 
+/* Shiny reflection for View Details button */
+.shine-btn {
+  position: relative;
+  overflow: hidden;
+}
+.shine-reflection {
+  position: absolute;
+  top: 0;
+  right: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(300deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0.0) 100%);
+  transform: skewX(20deg);
+  animation: shine-move-rtl 2.5s infinite;
+}
+@keyframes shine-move-rtl {
+  0% { right: -75%; }
+  60% { right: 120%; }
+  100% { right: 120%; }
+}
+
+.property-card-center {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
 .read-the-docs {
   color: #888;
 }

@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Bed, Bath, Square } from "lucide-react";
+import { MapPin, Bed, Bath, Square, Phone, Download, MessageCircle } from "lucide-react";
 
 interface PropertyCardProps {
   id: string;
@@ -16,70 +16,52 @@ interface PropertyCardProps {
   featured?: boolean;
 }
 
-const PropertyCard = ({ title, price, location, image, bedrooms, bathrooms, area, type, featured }: PropertyCardProps) => {
+const PropertyCard = ({ id, title, price, location, image, bedrooms, bathrooms, area, type }: PropertyCardProps) => {
   return (
-    <Card className="group bg-gradient-card border-0 shadow-card hover:shadow-hover transition-all duration-500 transform hover:-translate-y-2 overflow-hidden">
-      <div className="relative overflow-hidden">
-        <img 
-          src={image} 
-          alt={title}
-          className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        
-        {/* Badges */}
-        <div className="absolute top-4 left-4 space-y-2">
-          {featured && (
-            <Badge variant="default" className="bg-luxury text-luxury-foreground animate-float">
-              Featured
-            </Badge>
-          )}
-          <Badge variant="secondary" className="bg-card/90 text-card-foreground">
-            {type}
-          </Badge>
-        </div>
-
-        {/* Price */}
-        <div className="absolute top-4 right-4">
-          <div className="bg-card/95 backdrop-blur-sm px-3 py-1 rounded-full">
-            <span className="font-bold text-lg text-primary">{price}</span>
-          </div>
-        </div>
-
-        {/* Hover Actions */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <Button variant="hero" size="lg" className="transform scale-90 group-hover:scale-100 transition-transform duration-300">
-            View Details
-          </Button>
-        </div>
+    <Card className="rounded-xl shadow-lg border bg-white">
+      <div className="relative">
+        {/* Property Type Badge */}
+        <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-black text-white text-xs font-semibold">{type}</span>
+        {/* Image */}
+        <img src={image} alt={title} className="w-full h-64 object-cover rounded-t-xl" />
       </div>
-
       <CardContent className="p-6">
-        <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
-          {title}
-        </h3>
-        
-        <div className="flex items-center text-muted-foreground mb-4">
+        <h3 className="text-2xl font-bold mb-1">{title}</h3>
+        <div className="flex items-center text-muted-foreground mb-2">
           <MapPin className="w-4 h-4 mr-1" />
           <span className="text-sm">{location}</span>
         </div>
-
-        <div className="flex items-center justify-between text-sm text-muted-foreground">
-          <div className="flex items-center space-x-4">
-            <div className="flex items-center">
-              <Bed className="w-4 h-4 mr-1" />
-              <span>{bedrooms}</span>
-            </div>
-            <div className="flex items-center">
-              <Bath className="w-4 h-4 mr-1" />
-              <span>{bathrooms}</span>
-            </div>
-            <div className="flex items-center">
-              <Square className="w-4 h-4 mr-1" />
-              <span>{area}</span>
-            </div>
+        <div className="flex items-center gap-4 mb-2">
+          <div className="flex items-center text-sm"><Bed className="w-4 h-4 mr-1" />{bedrooms} BHK</div>
+          <div className="flex items-center text-sm"><Square className="w-4 h-4 mr-1" />{area}</div>
+        </div>
+        <hr className="my-4" />
+        <div className="text-2xl font-bold mb-2">
+          <span className="text-black">{price}</span> <span className="text-yellow-500 font-semibold">Onwards</span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+          <a href={`/properties/${id}`} className="w-full">
+            <Button
+              variant="outline"
+              className="w-full font-bold text-lg border border-gray-300 text-gray-800 bg-white hover:bg-gray-50 transition duration-200"
+            >
+              View Details
+            </Button>
+          </a>
+          <div className="flex gap-2">
+            <a href="tel:9917257043" className="flex-1">
+              <Button variant="default" className="w-full flex items-center justify-center gap-2">
+                <Phone className="w-4 h-4" />Call
+              </Button>
+            </a>
+            <a href="https://wa.me/919917257043" target="_blank" rel="noopener noreferrer" className="flex-1">
+              <Button variant="default" className="w-full flex items-center justify-center gap-2 bg-green-500 text-white hover:bg-green-600">
+                <MessageCircle className="w-4 h-4" />WhatsApp
+              </Button>
+            </a>
           </div>
         </div>
+        <Button variant="ghost" className="w-full flex items-center justify-center gap-2"><Download className="w-4 h-4" />Download Brochure</Button>
       </CardContent>
     </Card>
   );

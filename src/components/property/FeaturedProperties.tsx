@@ -76,37 +76,24 @@ const featuredProperties = [
 
 const FeaturedProperties = () => {
   return (
-    <section className="py-20 bg-muted/30">
+    <section id="properties" className="py-8 bg-muted/20">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-hero bg-clip-text text-transparent">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold mb-2">
             Featured Properties
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Discover our handpicked selection of premium properties that exemplify luxury and comfort
+          <p className="text-md text-muted-foreground max-w-2xl mx-auto mb-4">
+            Our curated listings are selected for design, location and long-term value.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredProperties.map((property, index) => (
-            <div 
-              key={property.id} 
-              className="animate-slideInUp"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <PropertyCard {...property} />
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center mt-12">
-          <Button variant="outline" size="lg" className="group transition-all duration-300 hover:scale-105">
-            View All Properties
-            <span className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-          </Button>
+        <div className="flex justify-center mb-6">
+          <div className="animate-slideInUp property-card-center mb-0" style={{ animationDelay: `0s` }}>
+            <PropertyCard {...featuredProperties[0]} />
+          </div>
         </div>
       </div>
-    </section>
+  </section>
   );
 };
 

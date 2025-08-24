@@ -33,111 +33,65 @@ const Contact = () => {
   ];
 
   return (
-    <section className="py-20 bg-background">
+    <section id="contact" className="py-20 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Get In <span className="bg-gradient-hero bg-clip-text text-transparent">Touch</span>
+        <div className="text-center mb-8">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-hero bg-clip-text text-transparent">
+            Get suggestions from our team if you are confused
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Ready to find your dream property? Contact our expert team today for personalized assistance
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-6">
+            Fill out the form below and our team will help you find the best property for your budget.
           </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Contact Information */}
-          <div className="lg:col-span-1 space-y-6">
-            {contactInfo.map((info, index) => (
-              <Card
-                key={info.title}
-                className="bg-gradient-card border-0 shadow-card hover:shadow-hover transition-all duration-300 animate-slideInUp"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <CardContent className="p-6">
-                  <div className="flex items-start space-x-4">
-                    <div className={`w-12 h-12 rounded-lg bg-muted/50 flex items-center justify-center flex-shrink-0`}>
-                      <info.icon className={`w-6 h-6 ${info.color}`} />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-lg mb-2">{info.title}</h3>
-                      {info.details.map((detail, detailIndex) => (
-                        <p key={detailIndex} className="text-muted-foreground text-sm">
-                          {detail}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          {/* Contact Form */}
-          <div className="lg:col-span-2">
-            <Card className="bg-gradient-card border-0 shadow-elegant animate-slideInUp" style={{ animationDelay: '0.2s' }}>
+          <div className="max-w-lg mx-auto">
+            <Card className="bg-white border shadow-lg animate-slideInUp">
               <CardContent className="p-8">
-                <h3 className="text-2xl font-semibold mb-6">Send us a Message</h3>
-                
-                <form className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium mb-2">First Name</label>
-                      <Input 
-                        placeholder="John" 
-                        className="bg-background/50 border-0 focus:bg-background transition-all duration-300"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-2">Last Name</label>
-                      <Input 
-                        placeholder="Doe" 
-                        className="bg-background/50 border-0 focus:bg-background transition-all duration-300"
-                      />
-                    </div>
+                <form
+                  className="space-y-6 text-left"
+                  onSubmit={e => {
+                    e.preventDefault();
+                    const form = e.currentTarget;
+                    const name = (form.elements.namedItem('name') as HTMLInputElement)?.value || '';
+                    const number = (form.elements.namedItem('number') as HTMLInputElement)?.value || '';
+                    const budget = (form.elements.namedItem('budget') as HTMLInputElement)?.value || '';
+                    const msg = encodeURIComponent(`Name: ${name}\nNumber: ${number}\nBudget: ${budget}`);
+                    window.open(`https://wa.me/919917257043?text=${msg}`, '_blank');
+                  }}
+                >
+                  <div className="mb-6">
+                    <label className="block text-base font-semibold mb-2 text-gray-700">Name</label>
+                    <Input name="name" placeholder="Your Name" required className="bg-gray-50 border rounded-lg px-4 py-3 focus:bg-white focus:border-primary transition-all duration-200 text-left" />
                   </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium mb-2">Email</label>
-                      <Input 
-                        type="email" 
-                        placeholder="john@example.com" 
-                        className="bg-background/50 border-0 focus:bg-background transition-all duration-300"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-2">Phone</label>
-                      <Input 
-                        placeholder="+1 (555) 123-4567" 
-                        className="bg-background/50 border-0 focus:bg-background transition-all duration-300"
-                      />
-                    </div>
+                  <div className="mb-6">
+                    <label className="block text-base font-semibold mb-2 text-gray-700">Number</label>
+                    <Input name="number" placeholder="Your Mobile Number" required className="bg-gray-50 border rounded-lg px-4 py-3 focus:bg-white focus:border-primary transition-all duration-200 text-left" />
                   </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Subject</label>
-                    <Input 
-                      placeholder="Property Inquiry" 
-                      className="bg-background/50 border-0 focus:bg-background transition-all duration-300"
-                    />
+                  <div className="mb-6">
+                    <label className="block text-base font-semibold mb-2 text-gray-700">Budget</label>
+                    <Input name="budget" placeholder="Your Budget" required className="bg-gray-50 border rounded-lg px-4 py-3 focus:bg-white focus:border-primary transition-all duration-200 text-left" />
                   </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Message</label>
-                    <Textarea 
-                      rows={6}
-                      placeholder="Tell us about your property needs..." 
-                      className="bg-background/50 border-0 focus:bg-background transition-all duration-300 resize-none"
-                    />
-                  </div>
-
-                  <Button variant="hero" size="lg" className="w-full group">
-                    Send Message
-                    <span className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+                  <Button type="submit" variant="hero" size="lg" className="w-full group rounded-lg text-lg font-bold">
+                    Send on WhatsApp
                   </Button>
                 </form>
               </CardContent>
             </Card>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center mt-12">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-hero bg-clip-text text-transparent text-center">
+            Our Office Location
+          </h2>
+          <div className="w-full max-w-4xl">
+            <div className="relative" style={{ paddingTop: '56.25%' }}>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3550.3457265958205!2d78.00763317544755!3d27.145410476509223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjfCsDA4JzQzLjUiTiA3OMKwMDAnMzYuOCJF!5e0!3m2!1sen!2sin!4v1756009991153!5m2!1sen!2sin"
+                className="absolute inset-0 w-full h-full border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
         </div>
       </div>
