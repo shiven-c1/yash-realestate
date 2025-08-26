@@ -57,8 +57,8 @@ const Hero = () => {
       <div className="relative z-10 container mx-auto px-4 text-center animate-fadeIn">
         <div className="max-w-3xl mx-auto">
           {/* Logo/Brand */}
-          <div className="flex items-center justify-center mb-8 animate-slideInUp">
-            <img src={logoImage} alt="Padam Property Planner Logo" className="w-16 h-16 mr-3 rounded-md object-cover" />
+          <div className="flex flex-col items-center justify-center mb-8 animate-slideInUp">
+            <img src={logoImage} alt="Padam Property Planner Logo" className="w-16 h-16 mb-4 rounded-md object-cover" />
             <h1 className="text-4xl md:text-6xl font-bold text-white">
               Padam <span className="text-accent">Property Planner</span>
             </h1>

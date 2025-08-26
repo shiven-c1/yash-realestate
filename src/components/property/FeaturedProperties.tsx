@@ -40,11 +40,15 @@ const propertyCategories = {
       location: "GHI CITY -2 NEAR DPS SCHOOL KUNDOL FATEHABAD ROAD AGRA",
       image: "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.30.11%20PM.jpeg",
       images: [
+        "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.30.11%20PM.jpeg",
         "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.33.53%20PM.jpeg",
         "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.33.57%20PM.jpeg",
         "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.00%20PM%20(1).jpeg",
         "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.01%20PM.jpeg",
-        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.03%20PM%20(2).jpeg"
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.03%20PM%20(2).jpeg",
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.04.15%20AM%20(1).jpeg",
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.04.15%20AM.jpeg",
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.04.16%20AM.jpeg"
       ],
       bedrooms: 5,
       bathrooms: 4,
@@ -78,12 +82,13 @@ const propertyCategories = {
       title: "Luxury Villa 1",
       price: "₹45,00,000",
       location: "Premium Villa Complex, Agra",
-      image: "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM%20(1).jpeg",
+      image: "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.05.38%20AM%20(1).jpeg",
       images: [
-        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM%20(1).jpeg",
-        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM%20(2).jpeg",
-        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM.jpeg",
-        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.05%20PM.jpeg"
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.05.38%20AM%20(1).jpeg",
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.05.38%20AM.jpeg",
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.05.39%20AM%20(1).jpeg",
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.05.39%20AM.jpeg",
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.05.40%20AM.jpeg"
       ],
       bedrooms: 4,
       bathrooms: 4,
@@ -116,10 +121,12 @@ const propertyCategories = {
       title: "Country Farmhouse 1",
       price: "₹75,00,000",
       location: "Rural Retreat, Agra Outskirts",
-      image: "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/736eefb4b1fca5c8eee3ab9355e99ade.jpg",
+      image: "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.07.43%20AM.jpeg",
       images: [
-        "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/736eefb4b1fca5c8eee3ab9355e99ade.jpg",
-        "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/Goa-property.jpg"
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.07.43%20AM.jpeg",
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.07.42%20AM.jpeg",
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.07.42%20AM%20(2).jpeg",
+        "https://github.com/shiven-c1/villa/raw/main/WhatsApp%20Image%202025-08-26%20at%209.07.42%20AM%20(1).jpeg"
       ],
       bedrooms: 6,
       bathrooms: 4,
