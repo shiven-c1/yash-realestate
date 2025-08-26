@@ -72,7 +72,7 @@ const About = () => {
             About Founder
           </h2>
           <p className="text-lg text-muted-foreground mb-8 text-center">
-            With over 15 years of excellence in real estate, our founder has established Padam Property as a trusted name in premium property solutions. Specializing in luxury residential and commercial properties, the founder provides unmatched expertise and personalized service.
+            With over 15 years of excellence in real estate, our founder has established Padam Property Planner as a trusted name in premium property solutions. Specializing in luxury residential and commercial properties, the founder provides unmatched expertise and personalized service.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 w-full mb-4">
             {achievements.map((item, index) => (

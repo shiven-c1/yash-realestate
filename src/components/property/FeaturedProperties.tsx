@@ -1,80 +1,194 @@
 import { Button } from "@/components/ui/button";
 import PropertyCard from "./PropertyCard";
+import RoyalCityCard from "./RoyalCityCard";
+import { useState } from "react";
 
-// Temporary property data - in a real app this would come from an API
-const featuredProperties = [
-  {
-    id: "1",
-    title: "Modern Luxury Villa",
-    price: "$2,450,000",
-    location: "Beverly Hills, CA",
-    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&h=400&fit=crop",
-    bedrooms: 5,
-    bathrooms: 4,
-    area: "4,200 sq ft",
-    type: "Villa",
-    featured: true
-  },
-  {
-    id: "2", 
-    title: "Downtown Penthouse",
-    price: "$1,850,000",
-    location: "Manhattan, NY",
-    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop",
-    bedrooms: 3,
-    bathrooms: 3,
-    area: "2,800 sq ft",
-    type: "Penthouse",
-    featured: true
-  },
-  {
-    id: "3",
-    title: "Waterfront Mansion",
-    price: "$3,200,000",
-    location: "Miami Beach, FL",
-    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop",
-    bedrooms: 6,
-    bathrooms: 5,
-    area: "5,500 sq ft",
-    type: "Mansion",
-    featured: true
-  },
-  {
-    id: "4",
-    title: "Modern Townhouse",
-    price: "$875,000",
-    location: "Austin, TX",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop",
-    bedrooms: 4,
-    bathrooms: 3,
-    area: "3,100 sq ft",
-    type: "Townhouse"
-  },
-  {
-    id: "5",
-    title: "Contemporary Condo",
-    price: "$650,000",
-    location: "Seattle, WA",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=400&fit=crop",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: "1,400 sq ft",
-    type: "Condo"
-  },
-  {
-    id: "6",
-    title: "Historic Estate",
-    price: "$4,750,000",
-    location: "Charleston, SC",
-    image: "https://images.unsplash.com/photo-1600607687644-aac4c3eac7f4?w=600&h=400&fit=crop",
-    bedrooms: 7,
-    bathrooms: 6,
-    area: "6,800 sq ft",
-    type: "Estate"
-  }
-];
+// Property data organized by categories
+const propertyCategories = {
+  apartments: [
+    {
+      id: "1",
+      title: "G.H.I City",
+      price: "₹23,50,000",
+      location: "GHI CITY -2 NEAR DPS SCHOOL KUNDOL FATEHABAD ROAD AGRA",
+      image: "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.30.11%20PM.jpeg",
+      images: [
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.33.53%20PM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.33.57%20PM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.00%20PM%20(1).jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.01%20PM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.03%20PM%20(2).jpeg"
+      ],
+      bedrooms: 5,
+      bathrooms: 4,
+      area: "4,200 sq ft",
+      type: "Apartment",
+      featured: true
+    },
+    {
+      id: "2", 
+      title: "Royal City",
+      price: "₹11,00,000",
+      location: "Near khari Nadi Royal city gwalior highway agra",
+      image: "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.00%20PM%20(1).jpeg",
+      images: [
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.33.53%20PM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.33.57%20PM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.00%20PM%20(1).jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.01%20PM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.03%20PM%20(2).jpeg"
+      ],
+      bedrooms: 3,
+      bathrooms: 3,
+      area: "2,800 sq ft",
+      type: "Apartment",
+      featured: true
+    }
+  ],
+  villa: [
+    {
+      id: "3",
+      title: "Luxury Villa 1",
+      price: "₹45,00,000",
+      location: "Premium Villa Complex, Agra",
+      image: "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM%20(1).jpeg",
+      images: [
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM%20(1).jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM%20(2).jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-royal/main/WhatsApp%20Image%202025-08-23%20at%202.34.05%20PM.jpeg"
+      ],
+      bedrooms: 4,
+      bathrooms: 4,
+      area: "3,500 sq ft",
+      type: "Villa",
+      featured: true,
+      description: "Experience luxury living with modern amenities, spacious rooms, and premium finishes. This villa features an open-concept design with high ceilings, large windows for natural light, and a private garden. Perfect for families seeking comfort and elegance."
+    },
+    {
+      id: "4",
+      title: "Modern Villa 2",
+      price: "₹52,00,000",
+      location: "Exclusive Villa Community, Agra",
+      image: "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/443731c2-e5e5-4b3e-a212-9ae14ace0dc9.jpeg",
+      images: [
+        "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/443731c2-e5e5-4b3e-a212-9ae14ace0dc9.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/593679828.jpg"
+      ],
+      bedrooms: 5,
+      bathrooms: 5,
+      area: "4,200 sq ft",
+      type: "Villa",
+      featured: true,
+      description: "Contemporary villa with cutting-edge design and smart home features. Boasts a gourmet kitchen, home theater, wine cellar, and infinity pool. The property includes a 2-car garage, security system, and landscaped gardens for ultimate privacy and comfort."
+    }
+  ],
+  farmhouse: [
+    {
+      id: "5",
+      title: "Country Farmhouse 1",
+      price: "₹75,00,000",
+      location: "Rural Retreat, Agra Outskirts",
+      image: "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/736eefb4b1fca5c8eee3ab9355e99ade.jpg",
+      images: [
+        "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/736eefb4b1fca5c8eee3ab9355e99ade.jpg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/Goa-property.jpg"
+      ],
+      bedrooms: 6,
+      bathrooms: 4,
+      area: "8,000 sq ft",
+      type: "Farmhouse",
+      featured: true,
+      description: "Escape to this charming farmhouse surrounded by nature. Features rustic architecture with modern comforts, including a large kitchen, multiple living areas, and outdoor entertainment spaces. Perfect for weekend getaways or permanent residence with plenty of land for farming or recreation."
+    },
+    {
+      id: "6",
+      title: "Elegant Farmhouse 2",
+      price: "₹85,00,000",
+      location: "Scenic Farmland, Agra",
+      image: "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/Future-of-Farmhouses-in-Delhi.jpeg",
+      images: [
+        "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/Future-of-Farmhouses-in-Delhi.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-villa/main/Goa-property.jpg"
+      ],
+      bedrooms: 7,
+      bathrooms: 5,
+      area: "10,000 sq ft",
+      type: "Farmhouse",
+      featured: true,
+      description: "Luxurious farmhouse with panoramic views and extensive grounds. Features include a grand entrance, multiple master suites, commercial kitchen, and entertainment pavilion. The property includes orchards, vegetable gardens, and space for livestock. Ideal for those seeking a self-sufficient lifestyle."
+    }
+  ],
+  layouts: [
+    {
+      id: "7",
+      title: "Premium Layout 1",
+      price: "₹15,00,000",
+      location: "Strategic Location, Agra",
+      image: "https://raw.githubusercontent.com/shiven-c1/padam-villa/refs/heads/main/mahalaxmi_nagar_41_phase_ii-samruddhi_mahamarg-nagpur-mahalaxmi_infra.avif",
+      images: [
+        "https://raw.githubusercontent.com/shiven-c1/padam-villa/refs/heads/main/mahalaxmi_nagar_41_phase_ii-samruddhi_mahamarg-nagpur-mahalaxmi_infra.avif",
+        "https://raw.githubusercontent.com/shiven-c1/layout-padam/refs/heads/main/HOMEPAGESLIDER4.webp"
+      ],
+      bedrooms: 0,
+      bathrooms: 0,
+      area: "2,500 sq ft",
+      type: "Layout",
+      featured: true,
+      description: "Premium residential layout with excellent connectivity and modern infrastructure. Features wide roads, green spaces, and planned development with all essential amenities. Perfect for investors and families looking for a well-organized community with future growth potential."
+    },
+    {
+      id: "8",
+      title: "Exclusive Layout 2",
+      price: "₹18,00,000",
+      location: "Prime Development Zone, Agra",
+      image: "https://raw.githubusercontent.com/shiven-c1/layout-padam/refs/heads/main/photo-1750004912093774770-400.webp",
+      images: [
+        "https://raw.githubusercontent.com/shiven-c1/layout-padam/refs/heads/main/photo-1750004912093774770-400.webp",
+        "https://raw.githubusercontent.com/shiven-c1/layout-padam/main/1717085527.png"
+      ],
+      bedrooms: 0,
+      bathrooms: 0,
+      area: "3,000 sq ft",
+      type: "Layout",
+      featured: true,
+      description: "Exclusive development layout with premium positioning and strategic location. Features gated community concept, 24/7 security, landscaped gardens, and world-class amenities. Ideal for high-end residential development with excellent ROI potential and luxury lifestyle."
+    }
+  ]
+};
 
 const FeaturedProperties = () => {
+  const [activeCategory, setActiveCategory] = useState('apartments');
+
+  const categories = [
+    { key: 'apartments', label: 'Apartments' },
+    { key: 'villa', label: 'Villa' },
+    { key: 'farmhouse', label: 'Farmhouse' },
+    { key: 'layouts', label: 'Layouts' }
+  ];
+
+  const renderPropertyCard = (property: any, index: number) => {
+    if (property.id === "1") {
+      return (
+        <div key={property.id} className="animate-slideInUp property-card-center mb-0" style={{ animationDelay: `${index * 0.2}s` }}>
+          <PropertyCard {...property} />
+        </div>
+      );
+    } else if (property.id === "2") {
+      return (
+        <div key={property.id} className="animate-slideInUp property-card-center mb-0" style={{ animationDelay: `${index * 0.2}s` }}>
+          <RoyalCityCard {...property} />
+        </div>
+      );
+    } else {
+      return (
+        <div key={property.id} className="animate-slideInUp property-card-center mb-0" style={{ animationDelay: `${index * 0.2}s` }}>
+          <PropertyCard {...property} />
+        </div>
+      );
+    }
+  };
+
   return (
     <section id="properties" className="py-8 bg-muted/20">
       <div className="container mx-auto px-4">
@@ -87,13 +201,31 @@ const FeaturedProperties = () => {
           </p>
         </div>
 
-        <div className="flex justify-center mb-6">
-          <div className="animate-slideInUp property-card-center mb-0" style={{ animationDelay: `0s` }}>
-            <PropertyCard {...featuredProperties[0]} />
-          </div>
+        {/* Category Tabs - Updated for mobile single line */}
+        <div className="flex flex-nowrap overflow-x-auto justify-start md:justify-center gap-2 md:gap-4 mb-8 pb-2 md:pb-0">
+          {categories.map((category) => (
+            <button
+              key={category.key}
+              onClick={() => setActiveCategory(category.key)}
+              className={`px-4 md:px-6 py-2 md:py-3 rounded-lg font-semibold transition-all duration-200 whitespace-nowrap flex-shrink-0 ${
+                activeCategory === category.key
+                  ? 'bg-accent text-white shadow-lg'
+                  : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
+              }`}
+            >
+              {category.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Property Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 justify-items-center mb-6">
+          {propertyCategories[activeCategory as keyof typeof propertyCategories].map((property, index) =>
+            renderPropertyCard(property, index)
+          )}
         </div>
       </div>
-  </section>
+    </section>
   );
 };
 

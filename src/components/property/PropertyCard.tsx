@@ -16,25 +16,17 @@ interface PropertyCardProps {
   area: string;
   type: string;
   featured?: boolean;
+  description?: string;
 }
 
 const defaultGallery = [
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-24%20at%2010.35.17%20AM.jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.34.05%20PM.jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM.jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM%20(2).jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.34.04%20PM%20(1).jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.34.03%20PM%20(1).jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.34.00%20PM.jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.33.53%20PM.jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.33.52%20PM.jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.33.47%20PM.jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.33.44%20PM.jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.30.16%20PM.jpeg",
-  "https://raw.githubusercontent.com/shiven-c1/padam-photos/main/WhatsApp%20Image%202025-08-23%20at%202.30.11%20PM.jpeg",
+  "https://raw.githubusercontent.com/shiven-c1/padam-ghi/main/WhatsApp%20Image%202025-08-23%20at%202.30.11%20PM%20(1).jpeg",
+  "https://raw.githubusercontent.com/shiven-c1/padam-ghi/main/WhatsApp%20Image%202025-08-23%20at%202.30.16%20PM.jpeg",
+  "https://raw.githubusercontent.com/shiven-c1/padam-ghi/main/WhatsApp%20Image%202025-08-24%20at%2010.35.17%20AM.jpeg",
+  "https://raw.githubusercontent.com/shiven-c1/padam-ghi/main/WhatsApp%20Image%202025-08-23%20at%202.30.11%20PM.jpeg",
 ];
 
-const PropertyCard = ({ id, title, price, location, image, images, bedrooms, bathrooms, area, type }: PropertyCardProps) => {
+const PropertyCard = ({ id, title, price, location, image, images, bedrooms, bathrooms, area, type, description }: PropertyCardProps) => {
   const gallery = images && images.length ? images : [image, ...defaultGallery];
   const [index, setIndex] = React.useState<number>(0);
   const [isPaused, setIsPaused] = React.useState<boolean>(false);
@@ -71,15 +63,15 @@ const PropertyCard = ({ id, title, price, location, image, images, bedrooms, bat
     };
   }, []);
   // Set requested title
-  const displayTitle = "G.H.I city";
-  const displayLocation = "GHI CITY -2   NEAR DPS SCHOOL  KUNDOL FATEHABAD ROAD AGRA";
+  const displayTitle = title;
+  const displayLocation = location;
 
   return (
     <Card className="rounded-xl shadow-lg border bg-white">
       <div className="relative">
         {/* Carousel image */}
-        <div onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)} className="w-full h-36 md:h-36 overflow-hidden rounded-t-xl relative bg-gray-100">
-          <img src={gallery[index]} alt={`${displayTitle} ${index+1}`} className="w-full h-36 md:h-36 object-cover" />
+        <div onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)} className="w-full h-48 md:h-56 overflow-hidden rounded-t-xl relative bg-gray-100">
+          <img src={gallery[index]} alt={`${displayTitle} ${index+1}`} className="w-full h-48 md:h-56 object-contain" />
           {/* Nav arrows */}
           {gallery.length > 1 && (
             <>
@@ -110,9 +102,18 @@ const PropertyCard = ({ id, title, price, location, image, images, bedrooms, bat
           <span className="text-sm">{displayLocation}</span>
         </div>
         <hr className="my-4" />
-        <div className="text-2xl font-bold mb-2">
-          <span className="text-black">{price}</span> <span className="text-yellow-500 font-semibold">Onwards</span>
-        </div>
+        {/* Show price only for Apartments */}
+        {type === 'Apartment' && (
+          <div className="text-2xl font-bold mb-2">
+            <span className="text-black">{price}</span> <span className="text-yellow-500 font-semibold">Onwards</span>
+          </div>
+        )}
+        {/* Show description for Villa, Farmhouse, and Layout */}
+        {(type === 'Villa' || type === 'Farmhouse' || type === 'Layout') && description && (
+          <div className="text-sm text-gray-600 mb-3 leading-relaxed">
+            {description}
+          </div>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
           <a href={`/properties/${id}?images=${encodeURIComponent(JSON.stringify(gallery))}`} className="w-full">
             <Button

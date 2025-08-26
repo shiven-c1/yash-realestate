@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MapPin, Search, Home, Building } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import heroImage from "@/assets/hero-property.jpg";
 
 // AnimatedStat component for animated numbers
@@ -32,6 +33,12 @@ const AnimatedStat = ({ value, suffix = "", label, duration = 1500 }) => {
 };
 
 const Hero = () => {
+  const navigate = useNavigate();
+
+  const handleSearch = () => {
+    navigate('/properties');
+  };
+
   return (
   <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -52,7 +59,7 @@ const Hero = () => {
           <div className="flex items-center justify-center mb-8 animate-slideInUp">
             <Home className="w-12 h-12 text-accent mr-3" />
             <h1 className="text-4xl md:text-6xl font-bold text-white">
-              Padam <span className="text-accent">Property</span>
+              Padam <span className="text-accent">Property Planner</span>
             </h1>
           </div>
 
@@ -73,7 +80,7 @@ const Hero = () => {
                   <SelectItem value="20-50">20 - 50 LAKHS</SelectItem>
                 </SelectContent>
               </Select>
-              <Button className="w-full" variant="default" size="lg">
+              <Button className="w-full" variant="default" size="lg" onClick={handleSearch}>
                 <Search className="w-5 h-5 mr-2" />
                 Search
               </Button>

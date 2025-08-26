@@ -1,9 +1,11 @@
 import React from "react";
 
 const videos = [
+  "https://youtube.com/shorts/vXU0J0gbao4?feature=share",
   "https://youtube.com/shorts/P-CwUel5EQo?feature=share",
   "https://youtube.com/shorts/wGVfy4Eh9o4?feature=share",
-  "https://youtu.be/T0JSjr-QoDE"
+  "https://youtu.be/T0JSjr-QoDE",
+  "https://youtube.com/shorts/PlFKFpnvdaE?feature=share"
 ];
 
 function getEmbedUrl(url: string) {
