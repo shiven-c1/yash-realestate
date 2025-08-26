@@ -151,15 +151,15 @@ const properties = {
   },
   "7": {
     id: "7",
-    title: "Premium Layout 1",
+    title: "Premium Plots",
     price: "Contact for Price",
     location: "Strategic Location, Agra",
-    image: "https://raw.githubusercontent.com/shiven-c1/padam-villa/refs/heads/main/mahalaxmi_nagar_41_phase_ii-samruddhi_mahamarg-nagpur-mahalaxmi_infra.avif",
+    image: "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.41%20AM.jpeg",
     bedrooms: 0,
     bathrooms: 0,
     area: "2,500 sq ft",
-    type: "Layout",
-    description: "Premium residential layout with excellent connectivity and modern infrastructure. Features wide roads, green spaces, and planned development with all essential amenities. Perfect for investors and families looking for a well-organized community with future growth potential.",
+    type: "Plot",
+    description: "Premium residential plots with excellent connectivity and modern infrastructure. Features wide roads, green spaces, and planned development with all essential amenities. Perfect for investors and families looking for a well-organized community with future growth potential.",
     amenities: [
       "✅ EXCELLENT CONNECTIVITY",
       "✅ MODERN INFRASTRUCTURE",
@@ -171,30 +171,6 @@ const properties = {
       "✅ FUTURE GROWTH POTENTIAL",
       "✅ INVESTMENT OPPORTUNITY",
       "✅ FAMILY-FRIENDLY ENVIRONMENT"
-    ]
-  },
-  "8": {
-    id: "8",
-    title: "Exclusive Layout 2",
-    price: "Contact for Price",
-    location: "Prime Development Zone, Agra",
-    image: "https://raw.githubusercontent.com/shiven-c1/layout-padam/refs/heads/main/photo-1750004912093774770-400.webp",
-    bedrooms: 0,
-    bathrooms: 0,
-    area: "3,000 sq ft",
-    type: "Layout",
-    description: "Exclusive development layout with premium positioning and strategic location. Features gated community concept, 24/7 security, landscaped gardens, and world-class amenities. Ideal for high-end residential development with excellent ROI potential and luxury lifestyle.",
-    amenities: [
-      "✅ PREMIUM POSITIONING",
-      "✅ STRATEGIC LOCATION",
-      "✅ GATED COMMUNITY",
-      "✅ 24/7 SECURITY",
-      "✅ LANDSCAPED GARDENS",
-      "✅ WORLD-CLASS AMENITIES",
-      "✅ HIGH-END DEVELOPMENT",
-      "✅ EXCELLENT ROI POTENTIAL",
-      "✅ LUXURY LIFESTYLE",
-      "✅ EXCLUSIVE COMMUNITY"
     ]
   }
 };

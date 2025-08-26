@@ -67,7 +67,9 @@ const Navbar = () => {
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <Link to="/" className="flex items-center space-x-3">
           <div className="w-8 h-8 bg-accent rounded-md" />
-          <span className="font-bold text-lg">Padam Property Planner</span>
+          <span className="font-bold text-lg">
+            <span className="text-gray-800">Padam</span> <span className="text-accent">Property Planner</span>
+          </span>
         </Link>
 
         <div className="hidden md:flex items-center space-x-6">

@@ -10,24 +10,19 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-accent rounded-md" />
-              <span className="font-bold text-xl">Padam Property Planner</span>
+              <span className="font-bold text-xl">
+                <span className="text-white">Padam</span> <span className="text-accent">Property Planner</span>
+              </span>
             </div>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Your trusted partner in real estate planning and investment. We specialize in premium properties across Agra and surrounding areas.
+              Get Suggestions from our Property Advisore if you want More details
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              
+              <a href="https://www.instagram.com/padampropertyplanner?igsh=MXB4NGtnNnNqcjkyZw==" className="text-gray-400 hover:text-white transition-colors">
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                <Linkedin className="w-5 h-5" />
-              </a>
+             
             </div>
           </div>
 
@@ -107,14 +102,20 @@ const Footer = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 text-accent" />
+                <a href="tel:7055757771" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  +91 7055757771
+                </a>
+              </div>
+              <div className="flex items-center space-x-3">
+                <Phone className="w-4 h-4 text-accent" />
                 <a href="tel:9917257043" className="text-gray-300 hover:text-white transition-colors text-sm">
                   +91 9917257043
                 </a>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 text-accent" />
-                <a href="mailto:info@padampropertyplanner.com" className="text-gray-300 hover:text-white transition-colors text-sm">
-                  info@padampropertyplanner.com
+                <a href="mailto:p.prakash0108@gmail.com" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  p.prakash0108@gmail.com
                 </a>
               </div>
               <div className="flex items-center space-x-3">

@@ -5,6 +5,33 @@ import { useState } from "react";
 
 // Property data organized by categories
 const propertyCategories = {
+  plots: [
+    {
+      id: "7",
+      title: "Premium Plots",
+      price: "Contact for Price",
+      location: "Strategic Location, Agra",
+      image: "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.41%20AM.jpeg",
+      images: [
+        "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.41%20AM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.42%20AM%20(1).jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.42%20AM%20(2).jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.42%20AM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.44%20AM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.45%20AM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.46%20AM%20(1).jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.46%20AM%20(2).jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.46%20AM.jpeg",
+        "https://raw.githubusercontent.com/shiven-c1/padam-plots/main/WhatsApp%20Image%202025-08-26%20at%207.31.47%20AM.jpeg"
+      ],
+      bedrooms: 0,
+      bathrooms: 0,
+      area: "2,500 sq ft",
+      type: "Plot",
+      featured: true,
+      description: "Premium residential plots with excellent connectivity and modern infrastructure. Features wide roads, green spaces, and planned development with all essential amenities. Perfect for investors and families looking for a well-organized community with future growth potential."
+    }
+  ],
   apartments: [
     {
       id: "1",
@@ -118,53 +145,17 @@ const propertyCategories = {
       featured: true,
       description: "Luxurious farmhouse with panoramic views and extensive grounds. Features include a grand entrance, multiple master suites, commercial kitchen, and entertainment pavilion. The property includes orchards, vegetable gardens, and space for livestock. Ideal for those seeking a self-sufficient lifestyle."
     }
-  ],
-  layouts: [
-    {
-      id: "7",
-      title: "Premium Layout 1",
-      price: "₹15,00,000",
-      location: "Strategic Location, Agra",
-      image: "https://raw.githubusercontent.com/shiven-c1/padam-villa/refs/heads/main/mahalaxmi_nagar_41_phase_ii-samruddhi_mahamarg-nagpur-mahalaxmi_infra.avif",
-      images: [
-        "https://raw.githubusercontent.com/shiven-c1/padam-villa/refs/heads/main/mahalaxmi_nagar_41_phase_ii-samruddhi_mahamarg-nagpur-mahalaxmi_infra.avif",
-        "https://raw.githubusercontent.com/shiven-c1/layout-padam/refs/heads/main/HOMEPAGESLIDER4.webp"
-      ],
-      bedrooms: 0,
-      bathrooms: 0,
-      area: "2,500 sq ft",
-      type: "Layout",
-      featured: true,
-      description: "Premium residential layout with excellent connectivity and modern infrastructure. Features wide roads, green spaces, and planned development with all essential amenities. Perfect for investors and families looking for a well-organized community with future growth potential."
-    },
-    {
-      id: "8",
-      title: "Exclusive Layout 2",
-      price: "₹18,00,000",
-      location: "Prime Development Zone, Agra",
-      image: "https://raw.githubusercontent.com/shiven-c1/layout-padam/refs/heads/main/photo-1750004912093774770-400.webp",
-      images: [
-        "https://raw.githubusercontent.com/shiven-c1/layout-padam/refs/heads/main/photo-1750004912093774770-400.webp",
-        "https://raw.githubusercontent.com/shiven-c1/layout-padam/main/1717085527.png"
-      ],
-      bedrooms: 0,
-      bathrooms: 0,
-      area: "3,000 sq ft",
-      type: "Layout",
-      featured: true,
-      description: "Exclusive development layout with premium positioning and strategic location. Features gated community concept, 24/7 security, landscaped gardens, and world-class amenities. Ideal for high-end residential development with excellent ROI potential and luxury lifestyle."
-    }
   ]
 };
 
 const FeaturedProperties = () => {
-  const [activeCategory, setActiveCategory] = useState('apartments');
+  const [activeCategory, setActiveCategory] = useState('plots');
 
   const categories = [
+    { key: 'plots', label: 'Plots' },
     { key: 'apartments', label: 'Apartments' },
     { key: 'villa', label: 'Villa' },
-    { key: 'farmhouse', label: 'Farmhouse' },
-    { key: 'layouts', label: 'Layouts' }
+    { key: 'farmhouse', label: 'Farmhouse' }
   ];
 
   const renderPropertyCard = (property: any, index: number) => {

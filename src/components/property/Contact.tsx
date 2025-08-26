@@ -37,7 +37,7 @@ const Contact = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-hero bg-clip-text text-transparent">
-            Get suggestions from our team if you are confused
+            Get suggestions from our property advisore if you want More details
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-6">
             Fill out the form below and our team will help you find the best property for your budget.

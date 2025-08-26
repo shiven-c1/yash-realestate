@@ -108,8 +108,8 @@ const PropertyCard = ({ id, title, price, location, image, images, bedrooms, bat
             <span className="text-black">{price}</span> <span className="text-yellow-500 font-semibold">Onwards</span>
           </div>
         )}
-        {/* Show description for Villa, Farmhouse, and Layout */}
-        {(type === 'Villa' || type === 'Farmhouse' || type === 'Layout') && description && (
+        {/* Show description for Villa, Farmhouse, and Plot */}
+        {(type === 'Villa' || type === 'Farmhouse' || type === 'Plot') && description && (
           <div className="text-sm text-gray-600 mb-3 leading-relaxed">
             {description}
           </div>
