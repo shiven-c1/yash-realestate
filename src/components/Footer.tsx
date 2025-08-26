@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin, Clock } from "lucide-react";
+import logoImage from "@/assets/log.png";
 
 const Footer = () => {
   return (
@@ -9,7 +10,7 @@ const Footer = () => {
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-accent rounded-md" />
+              <img src={logoImage} alt="Padam Property Planner Logo" className="w-12 h-12 rounded-md object-cover" />
               <span className="font-bold text-xl">
                 <span className="text-white">Padam</span> <span className="text-accent">Property Planner</span>
               </span>

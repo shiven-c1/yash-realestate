@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { MapPin, Search, Home, Building } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import heroImage from "@/assets/hero-property.jpg";
+import logoImage from "@/assets/log.png";
 
 // AnimatedStat component for animated numbers
 const AnimatedStat = ({ value, suffix = "", label, duration = 1500 }) => {
@@ -57,7 +58,7 @@ const Hero = () => {
         <div className="max-w-3xl mx-auto">
           {/* Logo/Brand */}
           <div className="flex items-center justify-center mb-8 animate-slideInUp">
-            <Home className="w-12 h-12 text-accent mr-3" />
+            <img src={logoImage} alt="Padam Property Planner Logo" className="w-16 h-16 mr-3 rounded-md object-cover" />
             <h1 className="text-4xl md:text-6xl font-bold text-white">
               Padam <span className="text-accent">Property Planner</span>
             </h1>
