@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin, Clock } from "lucide-react";
-import logoImage from "@/assets/log.png";
 
 const Footer = () => {
   return (
@@ -10,20 +9,26 @@ const Footer = () => {
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <img src={logoImage} alt="Padam Property Planner Logo" className="w-12 h-12 rounded-md object-cover" />
               <span className="font-bold text-xl">
-                <span className="text-white">Padam</span> <span className="text-accent">Property Planner</span>
+                <span className="text-white">Yash</span> <span className="text-accent">Real Estate</span>
               </span>
             </div>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Get Suggestions from our Property Advisore if you want More details
+              Get expert advice from our Property Advisors for detailed information and personalized solutions
             </p>
             <div className="flex space-x-4">
-              
-              <a href="https://www.instagram.com/padampropertyplanner?igsh=MXB4NGtnNnNqcjkyZw==" className="text-gray-400 hover:text-white transition-colors">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <Twitter className="w-5 h-5" />
+              </a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
                 <Instagram className="w-5 h-5" />
               </a>
-             
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <Linkedin className="w-5 h-5" />
+              </a>
             </div>
           </div>
 
@@ -98,25 +103,25 @@ const Footer = () => {
               <div className="flex items-center space-x-3">
                 <MapPin className="w-4 h-4 text-accent" />
                 <span className="text-gray-300 text-sm">
-                  Agra, Uttar Pradesh, India
+                  Mumbai, Maharashtra, India
                 </span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 text-accent" />
-                <a href="tel:7055757771" className="text-gray-300 hover:text-white transition-colors text-sm">
-                  +91 7055757771
+                <a href="tel:+919082440077" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  +91 90824 40077
                 </a>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 text-accent" />
-                <a href="tel:9917257043" className="text-gray-300 hover:text-white transition-colors text-sm">
-                  +91 9917257043
+                <a href="tel:+919082440077" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  +91 90824 40077
                 </a>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 text-accent" />
-                <a href="mailto:p.prakash0108@gmail.com" className="text-gray-300 hover:text-white transition-colors text-sm">
-                  p.prakash0108@gmail.com
+                <a href="mailto:info@yashrealestate.com" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  info@yashrealestate.com
                 </a>
               </div>
               <div className="flex items-center space-x-3">
@@ -133,7 +138,7 @@ const Footer = () => {
         <div className="border-t border-gray-800 mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-gray-400 text-sm">
-              © 2024 Padam Property Planner. All rights reserved.
+              © 2024 Yash Real Estate. All rights reserved.
             </p>
             <div className="flex space-x-6">
               <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">

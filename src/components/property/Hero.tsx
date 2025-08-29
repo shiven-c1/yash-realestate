@@ -56,17 +56,16 @@ const Hero = () => {
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 text-center animate-fadeIn">
         <div className="max-w-3xl mx-auto">
-          {/* Logo/Brand */}
+          {/* Brand */}
           <div className="flex flex-col items-center justify-center mb-8 animate-slideInUp">
-            <img src={logoImage} alt="Padam Property Planner Logo" className="w-16 h-16 mb-4 rounded-md object-cover" />
             <h1 className="text-4xl md:text-6xl font-bold text-white">
-              Padam <span className="text-accent">Property Planner</span>
+              Yash <span className="text-accent">Real Estate</span>
             </h1>
           </div>
 
           {/* Tagline */}
           <p className="text-lg md:text-xl text-white/95 mb-8 animate-slideInUp" style={{animationDelay: '0.2s'}}>
-            Curated premium properties — transparent pricing and personalised service.
+            Discover premium properties with transparent pricing and personalized service.
           </p>
 
           {/* Search Bar */}

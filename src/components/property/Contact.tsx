@@ -9,19 +9,19 @@ const Contact = () => {
     {
       icon: Phone,
       title: "Call Us",
-      details: ["+1 (555) 123-4567", "+1 (555) 987-6543"],
+      details: ["+91 90824 40077"],
       color: "text-primary"
     },
     {
       icon: Mail,
       title: "Email Us",
-      details: ["info@padamproperty.com", "sales@padamproperty.com"],
+      details: ["info@yashrealestate.com", "sales@yashrealestate.com"],
       color: "text-accent"
     },
     {
       icon: MapPin,
       title: "Visit Us",
-      details: ["123 Real Estate Blvd", "Suite 500, Business District"],
+      details: ["Mumbai, Maharashtra", "India"],
       color: "text-success"
     },
     {
@@ -37,7 +37,7 @@ const Contact = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-hero bg-clip-text text-transparent">
-            Get suggestions from our property advisore if you want More details
+            Get expert advice from our property advisors for detailed information
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-6">
             Fill out the form below and our team will help you find the best property for your budget.
@@ -54,7 +54,7 @@ const Contact = () => {
                     const number = (form.elements.namedItem('number') as HTMLInputElement)?.value || '';
                     const budget = (form.elements.namedItem('budget') as HTMLInputElement)?.value || '';
                     const msg = encodeURIComponent(`Name: ${name}\nNumber: ${number}\nBudget: ${budget}`);
-                    window.open(`https://wa.me/919917257043?text=${msg}`, '_blank');
+                    window.open(`https://wa.me/919082440077?text=${msg}`, '_blank');
                   }}
                 >
                   <div className="mb-6">
@@ -85,7 +85,7 @@ const Contact = () => {
           <div className="w-full max-w-4xl">
             <div className="relative" style={{ paddingTop: '56.25%' }}>
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3550.3457265958205!2d78.00763317544755!3d27.145410476509223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjfCsDA4JzQzLjUiTiA3OMKwMDAnMzYuOCJF!5e0!3m2!1sen!2sin!4v1756009991153!5m2!1sen!2sin"
+                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d235.6543421555251!2d73.00240809887421!3d19.08704951902114!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sen!2sin!4v1756432912953!5m2!1sen!2sin"
                 className="absolute inset-0 w-full h-full border-0"
                 allowFullScreen
                 loading="lazy"

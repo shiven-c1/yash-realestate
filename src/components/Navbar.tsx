@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import React from "react";
-import logoImage from "@/assets/log.png";
 
 const Navbar = () => {
   const [open, setOpen] = React.useState(false);
@@ -67,9 +66,8 @@ const Navbar = () => {
   <nav ref={navRef} className={`backdrop-blur sticky top-0 z-50 border-b ${open ? 'bg-gray-900' : 'bg-gray-900/95'}`}>
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <Link to="/" className="flex items-center space-x-3">
-          <img src={logoImage} alt="Padam Property Planner Logo" className="w-14 h-14 rounded-md object-cover" />
           <span className="font-bold text-lg">
-            <span className="text-white">Padam</span> <span className="text-accent">Property Planner</span>
+            <span className="text-white">Yash</span> <span className="text-accent">Real Estate</span>
           </span>
         </Link>
 

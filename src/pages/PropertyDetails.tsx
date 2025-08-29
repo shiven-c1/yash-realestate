@@ -289,12 +289,12 @@ const PropertyDetails = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <a href="tel:9917257043" className="w-full">
+              <a href="tel:+919082440077" className="w-full">
                 <Button variant="default" className="w-full flex items-center justify-center gap-2">
                   <Phone className="w-4 h-4" />Call Now
                 </Button>
               </a>
-              <a href="https://wa.me/919917257043" target="_blank" rel="noopener noreferrer" className="w-full">
+              <a href="https://wa.me/919082440077" target="_blank" rel="noopener noreferrer" className="w-full">
                 <Button variant="default" className="w-full flex items-center justify-center gap-2 bg-green-500 text-white hover:bg-green-600">
                   <MessageCircle className="w-4 h-4" />WhatsApp
                 </Button>

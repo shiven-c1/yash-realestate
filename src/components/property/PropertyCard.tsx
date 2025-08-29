@@ -124,12 +124,12 @@ const PropertyCard = ({ id, title, price, location, image, images, bedrooms, bat
             </Button>
           </a>
           <div className="flex gap-2">
-            <a href="tel:9917257043" className="flex-1">
+            <a href="tel:+919082440077" className="flex-1">
               <Button variant="default" className="w-full flex items-center justify-center gap-2">
                 <Phone className="w-4 h-4" />Call
               </Button>
             </a>
-            <a href="https://wa.me/919917257043" target="_blank" rel="noopener noreferrer" className="flex-1">
+            <a href="https://wa.me/919082440077" target="_blank" rel="noopener noreferrer" className="flex-1">
               <Button variant="default" className="w-full flex items-center justify-center gap-2 bg-green-500 text-white hover:bg-green-600">
                 <MessageCircle className="w-4 h-4" />WhatsApp
               </Button>
